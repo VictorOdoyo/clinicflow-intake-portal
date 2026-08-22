@@ -1,32 +1,76 @@
-# React + TypeScript + Vite
+# ClinicFlow Intake Portal
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+ClinicFlow Intake Portal is a React and TypeScript app for patient intake forms, validation, appointment triage, accessibility needs, and admin review queues.
 
-Currently, two official plugins are available:
+The app uses fictional local data only. It does not store protected health information, connect to an EHR, or require credentials.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Patient intake form with demographic, insurance, reason, symptom, and accessibility fields
+- Validation for required fields and member ID format
+- Triage summary that routes routine, priority, and urgent cases
+- Accessibility need selection for admin review
+- Review queue with triage badges, notes, and status context
+- Tests for validation, triage, and dashboard submission behavior
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- React
+- TypeScript
+- Vite
+- Vitest
+- Testing Library
+- oxlint
+- pnpm
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Requirements
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+- Node.js 20 or later
+- pnpm 9 or later
+
+## Getting Started
+
+Install dependencies:
+
+```bash
+pnpm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Start the development server:
+
+```bash
+pnpm dev
+```
+
+Run tests:
+
+```bash
+pnpm test
+```
+
+Run lint:
+
+```bash
+pnpm lint
+```
+
+Run a production build:
+
+```bash
+pnpm build
+```
+
+## Project Structure
+
+```text
+src/
+  data/
+    seed.ts
+  lib/
+    triage.ts
+    validation.ts
+  test/
+    setup.ts
+  App.tsx
+  types.ts
+```
